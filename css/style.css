@@ -342,7 +342,7 @@ h1 span {
     text-align: center;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 425px) {
     .container {
         width: calc(100% - 64px);
     }
@@ -431,7 +431,7 @@ h1 span {
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
     h1 {
         font-size: 32px;
     }
@@ -456,7 +456,7 @@ h1 span {
     }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1440px) {
     .container {
         width: 85%;
     }
