@@ -8,27 +8,45 @@
 </head>
 <body id="top">
     <header class="header">
-        <div class="container header-content">
+        <div class="header-content">
+            <a class="burger" href="#menu" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </a>
             <a class="logo" href="#top">
                 <img src="image/logo.png" alt="IT WEBSITE">
             </a>
-            <nav class="navigation">
-                <a href="#top">Services</a>
-                <a href="#top">Media</a>
-                <a href="#top">Cases</a>
-                <a href="#top">FAQ</a>
-                <a href="#contacts">Contacts</a>
-            </nav>
-            <div class="header-contacts">
-                <div class="contact-line">
-                    <img src="image/icon/phoneHeader.svg" alt="">
-                    <a href="tel:+71111111111">+7 (111) 111 11 11</a>
-                    <a href="tel:+71111111111">+7 (111) 111 11 11</a>
-                </div>
-                <a class="contact-line" href="mailto:itcompany@mail.com">
-                    <img src="image/icon/mail.svg" alt="">
-                    itcompany@mail.com
+            <a class="header-mail contact-line" href="mailto:itcompany@mail.com">
+                <img src="image/icon/mail.svg" alt="">
+                itcompany@mail.com
+            </a>
+            <div class="menu" id="menu">
+                <a class="menu-close" href="#top" aria-label="Close menu">&times;</a>
+                <a class="menu-logo" href="#top">
+                    <img src="image/logo.png" alt="IT WEBSITE">
                 </a>
+                <nav class="navigation">
+                    <a href="#services">Services</a>
+                    <a href="#top">Media</a>
+                    <a href="#top">Cases</a>
+                    <a href="#top">FAQ</a>
+                    <a href="#contacts">Contacts</a>
+                </nav>
+                <div class="header-contacts">
+                    <a class="contact-line" href="tel:+71111111111">
+                        <img src="image/icon/phoneHeader.svg" alt="">
+                        +7 (111) 111 11 11
+                    </a>
+                    <a class="contact-line phone-second" href="tel:+71111111111">
+                        <img src="image/icon/phoneHeader.svg" alt="">
+                        +7 (111) 111 11 11
+                    </a>
+                    <a class="contact-line" href="mailto:itcompany@mail.com">
+                        <img src="image/icon/mail.svg" alt="">
+                        itcompany@mail.com
+                    </a>
+                </div>
             </div>
         </div>
     </header>
@@ -40,6 +58,7 @@
                     <h1>Development of <span>mobile applications</span> and <span>web services</span> of any complexity</h1>
                     <p>We create mobile applications for iOS, Android that transfer your business to mobile applications of your customers' devices.</p>
                 </div>
+                <img class="hero-image" src="image/hero-phones.png" alt="Mobile applications on phone screens">
                 <form class="consultation" id="consultation">
                     <h2>Leave your contacts and we will call you back within 30 minutes</h2>
                     <div class="form-fields">
@@ -54,6 +73,28 @@
                         <button type="submit">Get consultation</button>
                     </div>
                 </form>
+            </div>
+        </section>
+
+        <section class="development" id="services">
+            <div class="container development-content">
+                <div class="development-text">
+                    <h2>Full development cycle</h2>
+                    <p class="development-lead">We use proven technologies</p>
+                    <h3>Web</h3>
+                    <p>PHP / Javascript / Node.JS / Web Socket / Socket.io / Vue.js / Nuxt / MySQL / Laravel / GO lang / django / Python</p>
+                    <h3>Mobile</h3>
+                    <p>Swift / Kotlin / Alamofire / Firebase / CoreData / Room / Realm / Coroutine / RxJava / RxSwift / Unit Test / Navigation</p>
+                </div>
+                <ul class="services-list">
+                    <li><a href="#consultation">iOS development</a><img src="image/icon/Strelka.svg" alt=""></li>
+                    <li><a href="#consultation">Android development</a><img src="image/icon/Strelka.svg" alt=""></li>
+                    <li><a href="#consultation">Web development</a><img src="image/icon/Strelka.svg" alt=""></li>
+                    <li><a href="#consultation">UI/UX design</a><img src="image/icon/Strelka.svg" alt=""></li>
+                    <li><a href="#consultation">Testing</a><img src="image/icon/Strelka.svg" alt=""></li>
+                    <li><a href="#consultation">Launch</a><img src="image/icon/Strelka.svg" alt=""></li>
+                    <li><a href="#consultation">IT consulting</a><img src="image/icon/Strelka.svg" alt=""></li>
+                </ul>
             </div>
         </section>
     </main>
