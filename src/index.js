@@ -239,7 +239,14 @@ const snake = {
   /**
    * Двигает змейку на один шаг.
    */
-  makeStep() {},
+    /**
+   * Двигает змейку на один шаг.
+   */
+  makeStep() {
+    this.lastStepDirection = this.direction;
+    this.body.unshift(this.getNextStepHeadPoint());
+    this.body.pop();
+  },
 
   /**
    * Добавляет в конец тела змейки копию последнего элемента змейки.
@@ -331,7 +338,9 @@ const food = {
    * @param {{x: int, y: int}} point Точка, для проверки соответствия точке еды.
    * @returns {boolean} true, если точки совпали, иначе false.
    */
-  isOnPoint(point) {},
+  isOnPoint(point) {
+    return this.x === point.x && this.y === point.y;
+  },
 };
 
 /**
@@ -557,7 +566,24 @@ const game = {
    * Отдает случайную не занятую точку на карте.
    * @return {{x: int, y: int}} Точку с координатами.
    */
-  getRandomFreeCoordinates() {},
+    getRandomFreeCoordinates() {
+    const exclude = [this.food.getCoordinates(), ...this.snake.getBody()];
+
+    while (true) {
+      const rndPoint = {
+        x: Math.floor(Math.random() * this.config.getColsCount()),
+        y: Math.floor(Math.random() * this.config.getRowsCount()),
+      };
+
+      if (
+        !exclude.some(
+          (exPoint) => rndPoint.x === exPoint.x && rndPoint.y === exPoint.y
+        )
+      ) {
+        return rndPoint;
+      }
+    }
+  },
 
   /**
    * Обработчик события нажатия на кнопку playButton.
@@ -625,19 +651,32 @@ const game = {
    * @param {string} direction Направление, которое проверяем.
    * @returns {boolean} true, если направление можно назначить змейке, иначе false.
    */
-  canSetDirection(direction) {},
+  canSetDirection(direction) {
+    const lastStepDirection = this.snake.getLastStepDirection();
+
+    return (
+      (direction === "up" && lastStepDirection !== "down") ||
+      (direction === "right" && lastStepDirection !== "left") ||
+      (direction === "down" && lastStepDirection !== "up") ||
+      (direction === "left" && lastStepDirection !== "right")
+    );
+  },
 
   /**
    * Проверяем произошла ли победа, судим по очкам игрока (длине змейки).
    * @returns {boolean} true, если игрок выиграл игру, иначе false.
    */
-  isGameWon() {},
+  isGameWon() {
+    return this.snake.getBody().length > this.config.getWinFoodCount();
+  },
 
   /**
    * Проверяет возможен ли следующий шаг.
    * @returns {boolean} true если следующий шаг змейки возможен, false если шаг не может быть совершен.
    */
-  canMakeStep() {},
+  canMakeStep() {
+    return !this.snake.isOnPoint(this.snake.getNextStepHeadPoint());
+  },
 };
 
 // При загрузке страницы инициализируем игру.
